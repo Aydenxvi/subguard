@@ -1,4 +1,4 @@
-# CLAUDE.md — SubGuard Permanent Project Instructions
+# DEVELOPMENT.md — SubGuard Permanent Project Instructions
 
 > Read this file first in every resumed session. Then read PROGRESS.md, ROADMAP.md and
 > NEXT_STEPS.md, run `git status`, and inspect the source tree before writing any code.
