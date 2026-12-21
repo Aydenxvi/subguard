@@ -65,6 +65,17 @@ test("CSV preview, mapping, selection and duplicate prevention", async ({
 test("Russian trial form synchronizes dates and warns about a late cancellation", async ({
   page,
 }) => {
+  // The form starts with today's date. Move the trial past that default.
+  const now = new Date();
+  const afterDays = (days: number) => {
+    const date = new Date(now.getTime());
+    date.setUTCDate(date.getUTCDate() + days);
+    return date.toISOString().slice(0, 10);
+  };
+  const initialPayment = afterDays(2);
+  const trialEnd = afterDays(30);
+  const lateCancellation = afterDays(31);
+
   await page.goto("/");
   await page.getByRole("button", { name: "Explore the live demo" }).click();
   await page
@@ -78,7 +89,7 @@ test("Russian trial form synchronizes dates and warns about a late cancellation"
   await dialog.getByLabel("Сумма", { exact: true }).fill("100,50");
   await dialog
     .getByLabel("Дата первого платежа", { exact: true })
-    .fill("2026-11-10");
+    .fill(initialPayment);
   await dialog
     .getByRole("checkbox", { name: "Пробный период", exact: true })
     .check();
@@ -87,11 +98,11 @@ test("Russian trial form synchronizes dates and warns about a late cancellation"
   ).toHaveValue("trial");
   await dialog
     .getByLabel("Конец пробного периода", { exact: true })
-    .fill("2026-12-10");
+    .fill(trialEnd);
   await expect(
     dialog.getByLabel("Дата первого платежа", { exact: true }),
-  ).toHaveValue("2026-12-10");
-  await dialog.getByLabel("Отменить до", { exact: true }).fill("2026-12-11");
+  ).toHaveValue(trialEnd);
+  await dialog.getByLabel("Отменить до", { exact: true }).fill(lateCancellation);
   await expect(dialog.getByRole("status")).toContainText(
     "позже первого списания",
   );
