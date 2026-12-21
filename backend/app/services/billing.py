@@ -1,10 +1,4 @@
-"""Billing date and money math.
-
-Rules enforced here (see CLAUDE.md):
-  * Money is always integer minor units. No floats anywhere in stored values.
-  * "Monthly" is calendar-month arithmetic, clamped to month end -- never "+30 days".
-  * Amounts in different currencies are never summed without an explicit rate.
-"""
+"""Calendar renewals keep their original day. Amounts use minor units per currency."""
 
 from __future__ import annotations
 

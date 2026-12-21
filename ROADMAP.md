@@ -1,7 +1,4 @@
-# Verified roadmap
-
-The archive’s original checklist contained inaccurate claims. Source audit found only
-configuration, models, schemas, billing helpers and auth helpers in commit `458564c`.
+# Roadmap
 
 - [x] Phase 1: API, secure auth, migrations, PostgreSQL, billing and ownership tests.
 - [x] Phase 2: durable reminder worker, bot implementation, cancellations and refunds.

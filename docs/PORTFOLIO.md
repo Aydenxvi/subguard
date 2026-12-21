@@ -1,21 +1,18 @@
-# SubGuard — portfolio case study
+# SubGuard
 
-**A subscription protection app delivered through Telegram and a browser demo.**
+A closer look at renewal dates, import validation and reminder delivery.
 
 [Source](https://github.com/Aydenxvi/subguard) · [Static interface showcase](https://aydenxvi.github.io/subguard/) · [Screenshot gallery](https://aydenxvi.github.io/subguard/#gallery) · [Simulated bot flow](https://aydenxvi.github.io/subguard/#bot) · [Desktop](screenshots/showcase-desktop-ru.png) · [Mobile](screenshots/showcase-mobile-ru.png) · [Architecture](ARCHITECTURE.md)
 
-## Problem
+## Why keep the original billing date?
 
-Forgotten subscriptions and trial renewals create unexpected charges. The founder’s
-personal experience inspired a tool that makes the next payment and the decision deadline
-visible, then helps organize cancellation and legitimate refund follow-up.
+Take a monthly subscription that starts on January 31. The next bill falls on the last day of February. Adding a month to that adjusted date would move the March payment several days early. SubGuard keeps the original day and uses March 31 for the next renewal.
 
-The product gives users a record and time to act. It does not claim to cancel providers,
-connect to bank accounts, send refund requests or guarantee money recovery.
+The [billing code](../backend/app/services/billing.py) also keeps amounts in integer minor units. A balance in Turkish lira stays separate from a balance in euros.
 
-## Full-stack capabilities
+## Project structure
 
-| Area | Concrete work to demonstrate |
+| Area | Implementation |
 |---|---|
 | Frontend | React state/forms, responsive UI, three locales, accessible motion, CSV preview |
 | Backend | FastAPI request validation, ownership checks, signed sessions, money/date services |
@@ -24,11 +21,7 @@ connect to bank accounts, send refund requests or guarantee money recovery.
 | Delivery | Docker/nginx, environment configuration, CI and isolated backup/restore checks |
 | Quality | API isolation tests, billing edge cases, concurrency tests and browser workflows |
 
-For employers, lead with a code path and its test. For clients, lead with the user workflow
-and explain what is delivered, configurable and still outside scope. In both cases, be
-ready to explain the implementation rather than only showing screenshots.
-
-## What a reviewer can try
+## Running the demo
 
 Start the Docker browser demo without Telegram credentials. Create a trial, move its end
 date and see the first paid date adjust. Import the sample CSV, preview errors/duplicates
@@ -42,7 +35,7 @@ data, or explore a labelled Telegram-style command simulation. The latter runs e
 in the browser; it does not connect to Telegram or demonstrate live message delivery.
 [View the bot simulation screenshot](screenshots/showcase-bot-simulation-ru.png).
 
-## Engineering decisions worth discussing
+## Design choices
 
 | Decision | Why it matters | Evidence |
 |---|---|---|
@@ -77,18 +70,9 @@ The frontend is built with Vite/Tailwind; Python uses SQLAlchemy async sessions.
 Compose runs database, migration, API, worker and web containers; the bot is an optional
 profile. A browser session and a Telegram account use the same domain logic.
 
-## Delivery and evidence
+## Test coverage
 
-The project was continued from an existing Python foundation. Its Git history preserves
-that baseline and the subsequent API, frontend, reminder, design and CSV milestones.
-Development used AI assistance. Describe your own decisions, testing and ownership
-accurately when presenting it; do not claim every line was independently handwritten.
-
-The observed 0.2.0 validation was **32 backend tests, 3 frontend unit tests and 6 browser
-scenarios** on PostgreSQL/Docker. See [PROGRESS](../PROGRESS.md) for dated evidence.
-The CI workflow reruns migrations, tests, production builds and browser checks on pushes
-and pull requests. A committed workflow is not itself proof of a successful hosted run;
-inspect the actual [Actions results](https://github.com/Aydenxvi/subguard/actions).
+The first version used an existing Python backend. Later versions added the API, React UI, reminder worker and CSV import. The [release notes](../PROGRESS.md) list the checks for each version. [GitHub Actions](https://github.com/Aydenxvi/subguard/actions) runs the migrations, Python and frontend tests, build and browser scenarios.
 
 ## Tradeoffs and current limits
 
@@ -103,29 +87,6 @@ inspect the actual [Actions results](https://github.com/Aydenxvi/subguard/action
   separate from the Linux development checks.
 - The inherited category/activity tables are extension points, not finished user features.
 
-There are no claimed customer counts, revenue, measured savings, production uptime or
-conversion improvements. Those require real deployment evidence.
+## Пример для проверки
 
-## A short project description
-
-> SubGuard is a Telegram Mini App and browser application for subscription and trial
-> tracking. It combines a React/TypeScript interface with a FastAPI/PostgreSQL backend,
-> secure Telegram authentication, durable reminders and a validated CSV import flow.
-> The project includes Docker deployment, EN/RU/TR localization and automated API/browser
-> tests. It was developed iteratively from an existing foundation with AI assistance.
-
-Russian version:
-
-> SubGuard — Telegram Mini App и веб-приложение для контроля подписок и пробных периодов.
-> React/TypeScript-интерфейс работает с FastAPI и PostgreSQL; реализованы авторизация
-> Telegram, очередь напоминаний, учёт отмен и возвратов, CSV-импорт и локализация EN/RU/TR.
-> Проект включает Docker и автоматические API/браузерные тесты. Разработка велась поэтапно
-> на основе существующего backend с использованием AI-инструментов.
-
-## What to explain at an interview or client demo
-
-1. Trace one request from the form through validation and ownership checks to PostgreSQL.
-2. Show why billing starts from an anchor and why currencies are not silently combined.
-3. Explain what is durable in the reminder worker and where duplicate delivery remains possible.
-4. Demonstrate a rejected cross-user request or duplicate CSV import using existing tests.
-5. Discuss the next production priorities: live Telegram, demo retention, monitoring and load.
+Загрузи [пример CSV](../downloads/subscriptions_example.csv) в локальной версии и повтори импорт в соседней вкладке. После сохранения в первой вкладке проверь, что вторая не добавила дубликаты. Для этого сервер повторно проверяет строки внутри транзакции.

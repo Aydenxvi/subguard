@@ -1,6 +1,8 @@
 # SubGuard
 
-**Subscription clarity, before the next charge.**
+A trial can end on Friday even if the last day to cancel is Thursday. SubGuard keeps both dates next to the first paid renewal and can send a reminder through Telegram.
+
+This is a study project built on an existing Python backend. It tracks subscriptions in five currencies and keeps separate totals for each one. Cancellation and refund requests are recorded manually. The app has no access to bank accounts or provider billing systems.
 
 [Case study](docs/PORTFOLIO.md) · [Architecture](docs/ARCHITECTURE.md) · [Tests / Actions](https://github.com/Aydenxvi/subguard/actions) · [Demo walkthrough (RU)](docs/DEMO_SCRIPT_RU.md)
 
@@ -8,10 +10,7 @@
 **[Preview the Telegram bot flow](https://aydenxvi.github.io/subguard/#bot)** ·
 **[View the screenshot gallery](https://aydenxvi.github.io/subguard/#gallery)**
 
-Open the first link and click **Explore the preview**. Browse fictional subscriptions,
-try the forms and switch languages. The second link opens an interactive, clearly labelled
-bot simulation; its **Open Mini App preview** button leads to the same interface.
-No account, card or installation is needed.
+Click **Explore the preview** to try the interface with fictional data in your browser. The bot preview simulates commands. To test the API, database or reminders, run the full app locally.
 
 ![Public showcase with clear entry buttons](docs/screenshots/showcase-landing-ru.png)
 
@@ -20,25 +19,9 @@ No account, card or installation is needed.
 [Mobile interface screenshot](docs/screenshots/showcase-mobile-ru.png) ·
 [Download all portfolio PNGs](https://github.com/Aydenxvi/subguard/raw/refs/heads/main/downloads/SUBGUARD_PORTFOLIO_SCREENSHOTS.zip)
 
-The [owner-supplied gallery](docs/screenshots/owner/) adds seven English desktop and
-seven Russian mobile screenshots. Open any image from the public gallery at full size.
+[English desktop and Russian mobile screenshots](docs/screenshots/owner/) · [How the preview works](docs/SHOWCASE_RU.md) · [Current source ZIP](https://github.com/Aydenxvi/subguard/archive/refs/heads/main.zip)
 
 React · TypeScript · FastAPI · PostgreSQL · SQLAlchemy · aiogram · Docker
-
-[How this static preview works](docs/SHOWCASE_RU.md)
-
-The showcase uses fictional data stored only in the current browser tab. The full
-FastAPI/PostgreSQL/Telegram app runs locally and still needs a server for public use.
-
-[Download SUBGUARD_002.zip](https://github.com/Aydenxvi/subguard/raw/refs/heads/main/downloads/SUBGUARD_002.zip) — packaged source, documentation and portable Git history.
-
-**Your subscriptions. Your decision.** A Telegram Mini App and browser application for
-tracking recurring payments, free trials, cancellation requests and refund cases.
-Inspired by the founder’s experience of forgotten subscriptions and unexpected charges.
-
-This release continues the supplied backend foundation; its original Git commit is
-preserved. It does not cancel subscriptions, contact providers, process payments or
-promise refunds. It helps you decide, document and follow up.
 
 ## Quick start — Docker Desktop (Windows, macOS, Linux)
 
@@ -63,16 +46,11 @@ The database and API are not exposed publicly. The web port binds only to loopba
 No Node or Python installation is necessary for Docker use, except optionally Python
 for generating secrets (a password manager can generate the same random hex strings).
 
-## Engineering evidence
+## A quick way to test the import
 
-Observed release 0.2.0 checks: **32 PostgreSQL backend tests, 3 frontend unit tests,
-6 production-browser scenarios**. See [PROGRESS](PROGRESS.md) for scope and limits.
-[GitHub Actions](.github/workflows/ci.yml) runs migrations, tests, builds and browser
-checks on pushes and pull requests; inspect the actual Actions result before claiming CI passed.
+Import [the sample CSV](downloads/subscriptions_example.csv) in the local demo. Check the four records, save them and import the file again. The preview should flag the duplicates. The API repeats the check inside a transaction so two imports cannot add the same subscriptions.
 
-The project continues an existing backend foundation and was developed with AI assistance.
-The [case study](docs/PORTFOLIO.md) explains decisions, tradeoffs and evidence without
-claiming unmeasured business results.
+[How the import works](docs/ARCHITECTURE.md) · [Test notes](PROGRESS.md) · [CI results](https://github.com/Aydenxvi/subguard/actions)
 
 ## What works
 
@@ -153,15 +131,7 @@ Deleting a subscription also removes its associated payment and cancellation rec
 refund cases remain with their subscription reference cleared. Archive instead of delete
 when you want to retain payment history.
 
-The release ZIP includes `history.bundle`, a portable Git history without local Git
-configuration or credentials. To inspect it, run `git clone history.bundle subguard-history`.
-The normal source tree is included alongside it; no Git tooling is needed to run Docker.
-
-
-## Version 0.2.0 — blue design and CSV import
-
-The interface now uses a cobalt navigation rail and light blue/white surfaces. Page,
-modal, card and chart transitions respect `prefers-reduced-motion`.
+## CSV import
 
 In **Subscriptions → Import CSV**, choose a UTF-8 CSV file (up to 64 KB / 200 rows),
 map columns, preview the results and select valid rows to save. Download the template
@@ -190,7 +160,7 @@ required for 0.2.0. Back up your database before updating an installation with r
 
 [Desktop design preview](docs/screenshots/desktop-002.png) · [Mobile design preview](docs/screenshots/mobile-002.png)
 
-## Portfolio presentation
+## Deployment and backups
 
 See [the case study](docs/PORTFOLIO.md), [walkthrough script](docs/DEMO_SCRIPT_RU.md) and
 [remaining public-demo steps](docs/PORTFOLIO_RELEASE.md). To verify local recovery tooling
