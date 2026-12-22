@@ -12,16 +12,46 @@ This is a study project built on an existing Python backend. It tracks subscript
 
 Click **Explore the preview** to try the interface with fictional data in your browser. The bot preview simulates commands. To test the API, database or reminders, run the full app locally.
 
-![Public showcase with clear entry buttons](docs/screenshots/showcase-landing-ru.png)
+React · TypeScript · FastAPI · PostgreSQL · SQLAlchemy · aiogram · Docker
+
+## Screenshots
+
+[Desktop in English](#desktop-in-english) · [Mobile in Russian](#mobile-in-russian) · [Original files](docs/screenshots/owner/)
+
+### Desktop in English
+
+The demo tracks four subscriptions, including one free trial. The overview shows upcoming charges and keeps monthly totals separate for USD, TRY and EUR.
+
+![SubGuard overview with upcoming charges, four subscriptions and one free trial](docs/screenshots/owner/desktop-en-overview.png)
+
+| Subscriptions | Cancellation deadlines |
+| :---: | :---: |
+| ![Subscription list with search, filters and CSV import](docs/screenshots/owner/desktop-en-subscriptions.png) | ![Trial end dates and cancellation tracking for each subscription](docs/screenshots/owner/desktop-en-protection.png) |
+| **Refund assistant** | **Insights** |
+| ![Draft refund case for a duplicate charge](docs/screenshots/owner/desktop-en-refunds.png) | ![Monthly and annual estimates by currency](docs/screenshots/owner/desktop-en-insights.png) |
+| **Settings** | **Welcome screen** |
+| ![Language, currency and reminder preferences](docs/screenshots/owner/desktop-en-settings.png) | ![Starting the SubGuard preview or trying the bot](docs/screenshots/owner/desktop-en-landing.png) |
+
+### Mobile in Russian
+
+| Welcome | Overview | Subscriptions | Protection |
+| :---: | :---: | :---: | :---: |
+| ![SubGuard preview on a phone](docs/screenshots/owner/mobile-ru-landing.jpeg) | ![Upcoming renewals and monthly totals](docs/screenshots/owner/mobile-ru-overview.jpeg) | ![Mobile subscription list and filters](docs/screenshots/owner/mobile-ru-subscriptions.jpeg) | ![Tracking cancellation requests on a phone](docs/screenshots/owner/mobile-ru-protection.jpeg) |
+
+| Refund assistant | Insights | Settings |
+| :---: | :---: | :---: |
+| ![Example of a duplicate charge in the mobile refund assistant](docs/screenshots/owner/mobile-ru-refunds.jpeg) | ![Monthly and annual totals for three currencies](docs/screenshots/owner/mobile-ru-insights.jpeg) | ![Russian interface with time zone and quiet hours](docs/screenshots/owner/mobile-ru-settings.jpeg) |
+
+### Browser preview
+
+![SubGuard preview with buttons for the demo dashboard and the Telegram simulation](docs/screenshots/showcase-landing-ru.png)
 
 [Bot simulation screenshot](docs/screenshots/showcase-bot-simulation-ru.png) ·
 [Desktop interface screenshot](docs/screenshots/showcase-desktop-ru.png) ·
 [Mobile interface screenshot](docs/screenshots/showcase-mobile-ru.png) ·
 [Download all portfolio PNGs](https://github.com/Aydenxvi/subguard/raw/refs/heads/main/downloads/SUBGUARD_PORTFOLIO_SCREENSHOTS.zip)
 
-[English desktop and Russian mobile screenshots](docs/screenshots/owner/) · [How the preview works](docs/SHOWCASE_RU.md) · [Current source ZIP](https://github.com/Aydenxvi/subguard/archive/refs/heads/main.zip)
-
-React · TypeScript · FastAPI · PostgreSQL · SQLAlchemy · aiogram · Docker
+[How the preview works](docs/SHOWCASE_RU.md) · [Current source ZIP](https://github.com/Aydenxvi/subguard/archive/refs/heads/main.zip)
 
 ## Quick start — Docker Desktop (Windows, macOS, Linux)
 
